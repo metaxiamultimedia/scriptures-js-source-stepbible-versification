@@ -3,9 +3,9 @@
  *
  * These exercise `mapRef` DIRECTLY (no @metaxia/scriptures-core registry needed
  * at runtime) on the key value TVTMS adds over core's built-in: MT<->LXX OT
- * offsets that the built-in currently returns as identity. Each expected target
- * below was content-verified against the sibling ground-truth packages
- * (openscriptures-OHB for MT, swete-lxx for LXX).
+ * offsets that the built-in currently returns as identity. Each expected MT
+ * target below was content-verified against the sibling openscriptures-OHB
+ * package.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'fs';
@@ -128,7 +128,7 @@ describe('reorder-book coverage (v2 action-aware parse)', () => {
   });
 });
 
-describe('honesty guard (isReliable + divergent-book identity refusal)', () => {
+describe('divergent-book handling (isReliable + divergent-book identity refusal)', () => {
   it('isReliable is false for Jeremiah MT<->LXX (whole-book reorder)', () => {
     expect(sourceInfo.isReliable!('Jeremiah', 'MT', 'LXX')).toBe(false);
     expect(sourceInfo.isReliable!('Jeremiah', 'LXX', 'MT')).toBe(false);
@@ -160,8 +160,8 @@ describe('subverse ranges are parts of ONE verse, not verse ranges (import parse
   // `LongVerse/LVExtra  Est.1:1.1-17 (English KJV)  NoVerse (Hebrew)`. That is
   // Esther 1:1 parts 1-17, NOT verses 1:1-17 — the whole-verse row
   // (`OneToOne Est.1:1.0 / Est.1:1`) is what decides the verse-level mapping.
-  // v0.1.1 read it as a verse range and emitted bogus nulls for English Esther
-  // 1:1-17, 3:13, 4:17, 5:1-10, 8:12-24, 10:3-10 and Joshua 9:27, 24:33.
+  // Not a verse range (English Esther 1:1-17, 3:13, 4:17, 5:1-10, 8:12-24,
+  // 10:3-10 and Joshua 9:27, 24:33 all map).
   it('English Esther 1:1 -> MT 1:1 (identity; the Greek additions are subverses)', () => {
     expect(sourceInfo.mapRef('Esther', 1, 1, 'English', 'MT')).toEqual({ chapter: 1, verse: 1 });
     expect(sourceInfo.mapRef('Esther', 1, 17, 'English', 'MT')).toEqual({ chapter: 1, verse: 17 });
@@ -192,7 +192,7 @@ describe('subverse ranges are parts of ONE verse, not verse ranges (import parse
   });
 });
 
-describe('MT->English seams that core\'s built-in table used to get wrong', () => {
+describe('MT->English seams', () => {
   const cases: [string, number, number, number, number][] = [
     ['Psalms', 13, 2, 13, 1],
     ['Isaiah', 64, 1, 64, 2],

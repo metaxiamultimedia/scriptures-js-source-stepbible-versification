@@ -28,8 +28,8 @@
  *   2. Parse the condensed table -> per scheme-pair divergence entries.
  *   3. Normalize to data/stepbible-versification/mapping.json (identity-omitted
  *      except explicit nulls).
- *   4. Validate every mapped target against actual verse text in the sibling
- *      ground-truth packages (OHB=MT, crosswire-KJV=English, swete-lxx=LXX) and
+ *   4. Validate mapped targets against verse text in the sibling
+ *      ground-truth packages (OHB=MT, crosswire-KJV=English) and
  *      write validation-report.json with a v1->v2 coverage delta.
  *
  * Scheme vocabulary matches @metaxia/scriptures-core EXACTLY: 'MT' | 'LXX' |
@@ -652,7 +652,7 @@ interface ValidationReport {
       mappedToNull: number;
       /**
        * false when the target scheme's ground-truth package was not present at
-       * import time (e.g. swete-lxx is not published): existence/anchor checks
+       * import time: existence/anchor checks
        * were SKIPPED for this pair, so targetExists/targetMissing are 0.
        */
       groundTruthAvailable: boolean;
